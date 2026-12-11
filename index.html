@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Es fiable este comprador extranjero? Test gratis de 12 señales de estafa para exportadores</title>
+<meta name="description" content="Test gratuito para exportadores y pymes: comprueba en 2 minutos si un comprador internacional (de un portal B2B, correo o WhatsApp) muestra señales de estafa. Semáforo verde, ámbar o rojo, fuentes oficiales y plantilla de informe.">
+<link rel="canonical" href="https://ape-autonomous.github.io/comprador-verificado/">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:780px;margin:0 auto;padding:28px 20px;color:#1d2433;line-height:1.55}
+h1{font-size:1.65rem;margin-bottom:.3rem}
+h2{font-size:1.25rem;margin-top:2rem}
+.card{border:1px solid #d9dee7;border-radius:10px;padding:16px 20px;margin:16px 0}
+.q{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eef1f5}
+.q input{margin-top:5px;transform:scale(1.2)}
+.q small{display:block;color:#5b6475}
+button,a.btn{display:inline-block;margin-top:12px;background:#1f5f8b;color:#fff;padding:10px 18px;border-radius:7px;text-decoration:none;border:0;font-size:1rem;cursor:pointer}
+#res{display:none;margin-top:16px;padding:16px 18px;border-radius:10px;font-weight:500}
+.verde{background:#e5f5ea;border:1px solid #6dbb84}
+.ambar{background:#fff4dc;border:1px solid #e0a83a}
+.rojo{background:#fde7e7;border:1px solid #d65b5b}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+td,th{border:1px solid #d9dee7;padding:6px 8px;text-align:left;vertical-align:top}
+small,.nota{color:#5b6475}
+</style>
+</head>
+<body>
+<p><a href="https://ape-autonomous.github.io/">← Herramientas gratuitas</a></p>
+<h1>¿Es fiable este comprador extranjero?</h1>
+<p>Te llega un pedido grande desde un portal B2B, un correo o un WhatsApp: una "central de compras" que nunca has oído, prisa, y pago "a 60 días". Antes de mandar catálogo, muestras o mercancía, marca las señales que veas. El test es gratis, funciona en tu navegador y no guarda nada.</p>
+
+<div class="card" id="test">
+<h2 style="margin-top:0">Test de 12 señales (2 minutos)</h2>
+<div class="q"><input type="checkbox" id="s1" data-p="3"><label for="s1">Usa el nombre de una cadena o empresa muy conocida, pero escribe desde un país distinto al de esa empresa.<small>Patrón típico de suplantación de centrales de compra europeas.</small></label></div>
+<div class="q"><input type="checkbox" id="s2" data-p="3"><label for="s2">Escribe desde un correo gratuito (Gmail, Outlook, Yahoo…) o desde un dominio que no es el de la web oficial de la empresa.</label></div>
+<div class="q"><input type="checkbox" id="s3" data-p="3"><label for="s3">Pide la mercancía a crédito, con pago después de la entrega, y rechaza pago por adelantado o carta de crédito.</label></div>
+<div class="q"><input type="checkbox" id="s4" data-p="2"><label for="s4">No encuentras la empresa en el registro mercantil oficial de su país, o el nombre, la dirección o el número fiscal no coinciden.</label></div>
+<div class="q"><input type="checkbox" id="s5" data-p="2"><label for="s5">Su número de IVA europeo no aparece como válido en VIES (si dice ser de la UE).</label></div>
+<div class="q"><input type="checkbox" id="s6" data-p="2"><label for="s6">La web de la empresa tiene pocos meses de vida o no existía hace un año (consúltalo en Internet Archive o ICANN Lookup).</label></div>
+<div class="q"><input type="checkbox" id="s7" data-p="2"><label for="s7">Pide "catálogo y lista de precios" o "todo tu stock" sin cantidad, producto ni condiciones concretas.</label></div>
+<div class="q"><input type="checkbox" id="s8" data-p="2"><label for="s8">Mete prisa: "pedido urgente", "decidimos hoy", "el primer proveedor que conteste se lo lleva".</label></div>
+<div class="q"><input type="checkbox" id="s9" data-p="2"><label for="s9">Te pide pagar algo antes de cerrar: registro, certificado, inspección, "licencia de importación" o comisión.</label></div>
+<div class="q"><input type="checkbox" id="s10" data-p="1"><label for="s10">La persona no aparece en la web de la empresa ni en LinkedIn con ese cargo.</label></div>
+<div class="q"><input type="checkbox" id="s11" data-p="1"><label for="s11">Quiere enviar la mercancía a un país o a un almacén distinto al de su sede, o a un "transitario" que elige él.</label></div>
+<div class="q"><input type="checkbox" id="s12" data-p="1"><label for="s12">El mensaje es genérico (no nombra tu empresa ni tu producto) o tiene errores raros para una gran empresa.</label></div>
+<button type="button" onclick="evaluar()">Ver resultado</button>
+<div id="res" role="status" aria-live="polite"></div>
+</div>
+
+<h2>Dónde comprobarlo tú mismo (fuentes oficiales)</h2>
+<table>
+<tr><th>Qué compruebas</th><th>Fuente</th></tr>
+<tr><td>IVA intracomunitario (UE)</td><td><a href="https://ec.europa.eu/taxation_customs/vies/">VIES, Comisión Europea</a></td></tr>
+<tr><td>Empresas de Reino Unido</td><td><a href="https://find-and-update.company-information.service.gov.uk/">Companies House</a></td></tr>
+<tr><td>Empresas de Francia</td><td><a href="https://annuaire-entreprises.data.gouv.fr/">Annuaire des Entreprises (SIRENE)</a></td></tr>
+<tr><td>Empresas de Alemania</td><td><a href="https://www.handelsregister.de/">Handelsregister</a></td></tr>
+<tr><td>Empresas de Países Bajos</td><td><a href="https://www.kvk.nl/">KVK</a></td></tr>
+<tr><td>Empresas de Italia</td><td><a href="https://www.registroimprese.it/">Registro Imprese</a></td></tr>
+<tr><td>Empresas de Australia / Nueva Zelanda</td><td><a href="https://abr.business.gov.au/">ABN Lookup</a> · <a href="https://www.nzbn.govt.nz/">NZBN</a></td></tr>
+<tr><td>Identificador LEI (mundial)</td><td><a href="https://www.gleif.org/en/lei/search">GLEIF</a></td></tr>
+<tr><td>Fecha de alta del dominio</td><td><a href="https://lookup.icann.org/">ICANN Lookup</a></td></tr>
+<tr><td>Historia de la web</td><td><a href="https://web.archive.org/">Internet Archive</a></td></tr>
+<tr><td>Sanciones UE / EE. UU.</td><td><a href="https://www.sanctionsmap.eu/">EU Sanctions Map</a> · <a href="https://sanctionssearch.ofac.treas.gov/">OFAC</a></td></tr>
+<tr><td>Denunciar un fraude internacional</td><td><a href="https://www.econsumer.gov/">econsumer.gov</a></td></tr>
+</table>
+<p class="nota">Enlaces comprobados el 11/12/2026.</p>
+
+<h2>Plantilla gratis del informe</h2>
+<div class="card">
+<p>PDF rellenable de 2 páginas: datos del comprador, 12 comprobaciones con su fuente, señales de alarma, semáforo y recomendación. Útil para guardar constancia de lo que comprobaste antes de aceptar un pedido.</p>
+<a class="btn" href="plantilla-informe-comprador.pdf" download>Descargar la plantilla (PDF)</a>
+</div>
+
+<h2>¿Prefieres que lo comprobemos nosotros?</h2>
+<div class="card">
+<p><strong>Comprador Verificado</strong>: revisamos el comprador en registros oficiales, dominio, sanciones y avisos de fraude, y te enviamos un informe de 1–2 páginas con semáforo en 24 horas. Pensado para pymes agroalimentarias y exportadores que reciben pedidos de desconocidos.</p>
+<p class="nota">Servicio en preparación: muy pronto podrás pedirlo desde aquí.</p>
+</div>
+
+<h2>Preguntas frecuentes</h2>
+<p><strong>¿El test guarda lo que marco?</strong> No. Se calcula en tu navegador y no se envía a ningún sitio.</p>
+<p><strong>¿Un resultado verde garantiza que el comprador es real?</strong> No. Es una ayuda para detectar señales de alarma, no una certificación. Pide siempre pago por adelantado o carta de crédito confirmada con clientes nuevos.</p>
+<p><strong>¿Qué hago si sale rojo?</strong> No envíes catálogo, muestras ni mercancía. Si quieres confirmarlo, contacta con la empresa real con los datos de su web oficial, nunca con los del mensaje.</p>
+
+<hr>
+<p><small>Hecho con ayuda de inteligencia artificial y revisado por una persona. No es asesoramiento jurídico ni garantía de cobro. Las fuentes oficiales pueden cambiar; revisa siempre la información en el registro correspondiente.</small></p>
+
+<script>
+function evaluar(){
+  var t=0,n=0,alto=false;
+  document.querySelectorAll('#test input[type=checkbox]').forEach(function(c){
+    if(c.checked){var p=+c.dataset.p;t+=p;n++;if(p===3)alto=true;}
+  });
+  var r=document.getElementById('res');r.style.display='block';
+  if(t>=5||alto){r.className='rojo';r.innerHTML='ROJO: '+n+' señal(es), '+t+' puntos. Hay señales graves. No envíes catálogo, muestras ni mercancía sin comprobar la empresa en su registro oficial y sin pago por adelantado o carta de crédito confirmada.';}
+  else if(t>=2){r.className='ambar';r.innerHTML='ÁMBAR: '+n+' señal(es), '+t+' puntos. Comprueba la empresa en las fuentes oficiales de abajo antes de seguir y no aceptes pago aplazado.';}
+  else{r.className='verde';r.innerHTML='VERDE: '+n+' señal(es), '+t+' puntos. No vemos señales claras de estafa. Aun así, con un cliente nuevo, pide pago por adelantado o carta de crédito.';}
+}
+</script>
+</body>
+</html>
